@@ -82,6 +82,5 @@ Example to Delete a Tenant Connection
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package tenant_connections

@@ -19,8 +19,7 @@ Example to list health monitors
 		fmt.Printf("%+v\n", healthMonitor)
 	}
 
-Example to create a health monitor
-
+# Example to create a health monitor
 
 	var tags map[string]interface{}
 	tagsJson := `{"key":"value"}`

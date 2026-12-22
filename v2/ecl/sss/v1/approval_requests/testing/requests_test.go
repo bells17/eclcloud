@@ -21,7 +21,7 @@ func TestListApprovalRequest(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	count := 0
@@ -46,7 +46,7 @@ func TestListApprovalRequestAllPages(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	allPages, err := ar.List(fakeclient.ServiceClient(), nil).AllPages()
@@ -66,7 +66,7 @@ func TestGetApprovalRequest(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, getResponse)
+		fmt.Fprint(w, getResponse)
 	})
 
 	actual, err := ar.Get(fakeclient.ServiceClient(), idApprovalRequest1).Extract()

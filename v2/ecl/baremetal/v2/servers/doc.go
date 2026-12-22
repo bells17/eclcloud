@@ -115,6 +115,5 @@ Example to delete server
 	if err != nil {
 		panic(err)
 	}
-
 */
 package servers

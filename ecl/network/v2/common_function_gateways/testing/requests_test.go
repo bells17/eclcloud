@@ -24,7 +24,7 @@ func TestListCommonFunctionGatway(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 
-			fmt.Fprintf(w, ListResponse)
+			fmt.Fprint(w, ListResponse)
 		})
 
 	client := fake.ServiceClient()
@@ -60,7 +60,7 @@ func TestGetCommonFunctionGatway(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, GetResponse)
+		fmt.Fprint(w, GetResponse)
 	})
 
 	cfGw, err := common_function_gateways.Get(fake.ServiceClient(), idCommonFunctionGatway1).Extract()
@@ -82,7 +82,7 @@ func TestCreateCommonFunctionGatway(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusCreated)
 
-			fmt.Fprintf(w, CreateResponse)
+			fmt.Fprint(w, CreateResponse)
 		})
 
 	createOpts := common_function_gateways.CreateOpts{
@@ -113,7 +113,7 @@ func TestUpdateCommonFunctionGatway(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, UpdateResponse)
+		fmt.Fprint(w, UpdateResponse)
 	})
 
 	name := nameCommonFunctionGateway1Update

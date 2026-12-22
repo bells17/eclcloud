@@ -12,20 +12,20 @@ provider.
 
 An example of manually providing authentication information:
 
-  opts := eclcloud.AuthOptions{
-    IdentityEndpoint: "https://keystone-{your_region}-ecl.api.ntt.com/v3/",
-    Username: "{api key}",
-    Password: "{api secret key}",
-    TenantID: "{tenant id}",
-  }
+	opts := eclcloud.AuthOptions{
+	  IdentityEndpoint: "https://keystone-{your_region}-ecl.api.ntt.com/v3/",
+	  Username: "{api key}",
+	  Password: "{api secret key}",
+	  TenantID: "{tenant id}",
+	}
 
-  provider, err := ecl.AuthenticatedClient(opts)
+	provider, err := ecl.AuthenticatedClient(opts)
 
 An example of using AuthOptionsFromEnv(), where the environment variables can
 be read from a file, such as a standard openrc file:
 
-  opts, err := ecl.AuthOptionsFromEnv()
-  provider, err := ecl.AuthenticatedClient(opts)
+	opts, err := ecl.AuthOptionsFromEnv()
+	provider, err := ecl.AuthenticatedClient(opts)
 */
 type AuthOptions struct {
 	// IdentityEndpoint specifies the HTTP endpoint that is required to work with

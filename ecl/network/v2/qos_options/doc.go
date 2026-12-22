@@ -30,6 +30,5 @@ Example to Show QoS Option
 		panic(err)
 	}
 	fmt.Print(qosOption)
-
 */
 package qos_options

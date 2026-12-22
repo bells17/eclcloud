@@ -25,7 +25,7 @@ func TestListVolumeType(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 
-			fmt.Fprintf(w, ListResponse)
+			fmt.Fprint(w, ListResponse)
 		})
 
 	client := fakeclient.ServiceClient()
@@ -62,7 +62,7 @@ func TestGetVolumeType(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, GetResponse)
+		fmt.Fprint(w, GetResponse)
 	})
 
 	vtActual, err := volumetypes.Get(

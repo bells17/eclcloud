@@ -32,6 +32,5 @@ Example to Show Load Balancer Plan
 	}
 
 	fmt.Printf("%+v\n", loadBalancerPlan)
-
 */
 package load_balancer_plans

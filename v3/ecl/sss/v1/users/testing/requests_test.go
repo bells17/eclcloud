@@ -21,7 +21,7 @@ func TestListUser(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	count := 0
@@ -46,7 +46,7 @@ func TestListUserAllPages(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	allPages, err := users.List(fakeclient.ServiceClient(), nil).AllPages()
@@ -66,7 +66,7 @@ func TestGetUser(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, getResponse)
+		fmt.Fprint(w, getResponse)
 	})
 
 	actual, err := users.Get(fakeclient.ServiceClient(), idUser1).Extract()
@@ -85,7 +85,7 @@ func TestCreateUser(t *testing.T) {
 
 		w.WriteHeader(http.StatusCreated)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	createOpts := users.CreateOpts{

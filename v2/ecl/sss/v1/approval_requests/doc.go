@@ -39,6 +39,5 @@ Example to Update an approval request
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package approval_requests

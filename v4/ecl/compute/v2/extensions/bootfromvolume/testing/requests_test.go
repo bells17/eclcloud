@@ -3,6 +3,8 @@ package testing
 import (
 	"testing"
 
+	"github.com/nttcom/eclcloud/v4/ecl/compute/v2/extensions/bootfromvolume"
+
 	th "github.com/nttcom/eclcloud/v4/testhelper"
 )
 
@@ -41,4 +43,51 @@ func TestAttachExistingVolume(t *testing.T) {
 	actual, err := imageAndExistingVolumeRequest.ToServerCreateMap()
 	th.AssertNoErr(t, err)
 	th.CheckJSONEquals(t, expectedImageAndExistingVolumeRequest, actual)
+}
+
+func TestBlockDeviceNameAndNoDevice(t *testing.T) {
+	opts := bootfromvolume.CreateOptsExt{
+		CreateOptsBuilder: baseCreateOptsWithImageRef,
+		BlockDevice: []bootfromvolume.BlockDevice{
+			{
+				SourceType:      bootfromvolume.SourceVolume,
+				UUID:            "123456",
+				DestinationType: bootfromvolume.DestinationVolume,
+				DeviceName:      "/dev/vdb",
+			},
+			{
+				SourceType: bootfromvolume.SourceBlank,
+				NoDevice:   true,
+				DeviceName: "/dev/vdc",
+			},
+		},
+	}
+
+	actual, err := opts.ToServerCreateMap()
+	th.AssertNoErr(t, err)
+	th.CheckJSONEquals(t, `
+{
+	"server": {
+		"name": "createdserver",
+		"flavorRef": "performance1-1",
+		"imageRef": "asdfasdfasdf",
+		"block_device_mapping_v2": [
+			{
+				"uuid": "123456",
+				"source_type": "volume",
+				"destination_type": "volume",
+				"boot_index": 0,
+				"delete_on_termination": false,
+				"device_name": "/dev/vdb"
+			},
+			{
+				"source_type": "blank",
+				"boot_index": 0,
+				"delete_on_termination": false,
+				"device_name": "/dev/vdc",
+				"no_device": true
+			}
+		]
+	}
+}`, actual)
 }

@@ -29,6 +29,5 @@ Example to reset password of Load Balancer
 	}
 
 	fmt.Printf("%+v\n", resetPasswordResult)
-
 */
 package load_balancer_actions

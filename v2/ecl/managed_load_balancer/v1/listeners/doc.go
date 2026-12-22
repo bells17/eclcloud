@@ -19,8 +19,7 @@ Example to list listeners
 		fmt.Printf("%+v\n", listener)
 	}
 
-Example to create a listener
-
+# Example to create a listener
 
 	var tags map[string]interface{}
 	tagsJson := `{"key":"value"}`

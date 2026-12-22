@@ -32,6 +32,5 @@ Example to Show Virtual Network Appliance Plan
 	}
 
 	fmt.Printf("%+v\n", virtualNetworkAppliancePlan)
-
 */
 package appliance_plans

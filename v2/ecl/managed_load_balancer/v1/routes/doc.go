@@ -19,8 +19,7 @@ Example to list routes
 		fmt.Printf("%+v\n", route)
 	}
 
-Example to create a route
-
+# Example to create a route
 
 	var tags map[string]interface{}
 	tagsJson := `{"key":"value"}`
