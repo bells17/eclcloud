@@ -151,7 +151,7 @@ type CreateOpts struct {
 
 	// SecurityGroups lists the names of the security groups to which this server
 	// should belong.
-	// SecurityGroups []string `json:"-"`
+	SecurityGroups []string `json:"-"`
 
 	// UserData contains configuration information or scripts to use upon launch.
 	// Create will base64-encode it for you, if it isn't already.
@@ -186,6 +186,12 @@ type CreateOpts struct {
 	// AccessIPv6 pecifies an IPv6 address for the instance.
 	// AccessIPv6 string `json:"accessIPv6,omitempty"`
 
+	// DiskConfig is the disk partitioning mode ("AUTO" or "MANUAL").
+	DiskConfig string `json:"OS-DCF:diskConfig,omitempty"`
+
+	// Tags is a list of tags to attach to the server.
+	Tags []string `json:"tags,omitempty"`
+
 	// ServiceClient will allow calls to be made to retrieve an image or
 	// flavor ID by name.
 	ServiceClient *eclcloud.ServiceClient `json:"-"`
@@ -211,13 +217,13 @@ func (opts CreateOpts) ToServerCreateMap() (map[string]interface{}, error) {
 		b["user_data"] = &userData
 	}
 
-	// if len(opts.SecurityGroups) > 0 {
-	// 	securityGroups := make([]map[string]interface{}, len(opts.SecurityGroups))
-	// 	for i, groupName := range opts.SecurityGroups {
-	// 		securityGroups[i] = map[string]interface{}{"name": groupName}
-	// 	}
-	// 	b["security_groups"] = securityGroups
-	// }
+	if len(opts.SecurityGroups) > 0 {
+		securityGroups := make([]map[string]interface{}, len(opts.SecurityGroups))
+		for i, groupName := range opts.SecurityGroups {
+			securityGroups[i] = map[string]interface{}{"name": groupName}
+		}
+		b["security_groups"] = securityGroups
+	}
 
 	if len(opts.Networks) > 0 {
 		networks := make([]map[string]interface{}, len(opts.Networks))

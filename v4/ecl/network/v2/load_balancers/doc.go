@@ -22,7 +22,6 @@ Example to List Load Balancers
 		fmt.Printf("%+v\n", loadBalancer)
 	}
 
-
 Example to Show Load Balancer
 
 	loadBalancerID := "f44e063c-5fea-45b8-9124-956995eafe2a"
@@ -33,7 +32,6 @@ Example to Show Load Balancer
 	}
 
 	fmt.Printf("%+v\n", loadBalancer)
-
 
 Example to Create a Load Balancer
 

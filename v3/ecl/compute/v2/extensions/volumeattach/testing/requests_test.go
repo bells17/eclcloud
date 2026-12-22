@@ -22,7 +22,7 @@ func TestListVolumeAttachment(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	count := 0
@@ -49,7 +49,7 @@ func TestCreateVolumeAttachment(t *testing.T) {
 		th.TestJSONRequest(t, r, createRequest)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	actual, err := volumeattach.Create(fakeclient.ServiceClient(), serverID, volumeattach.CreateOpts{
@@ -70,7 +70,7 @@ func TestGetVolumeAttachment(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, getResponse)
+		fmt.Fprint(w, getResponse)
 	})
 
 	actual, err := volumeattach.Get(fakeclient.ServiceClient(), serverID, attachID).Extract()

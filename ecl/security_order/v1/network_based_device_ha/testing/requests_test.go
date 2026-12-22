@@ -67,7 +67,7 @@ func TestCreateDevice(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	gtHost1 := security.GtHostInCreate{
@@ -118,7 +118,7 @@ func TestUpdateDevice(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, updateResponse)
+		fmt.Fprint(w, updateResponse)
 	})
 
 	gtHost1 := security.GtHostInUpdate{
@@ -157,7 +157,7 @@ func TestDeleteDevice(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, deleteResponse)
+		fmt.Fprint(w, deleteResponse)
 	})
 
 	gtHost1 := security.GtHostInDelete{

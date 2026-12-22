@@ -74,6 +74,5 @@ Example to Delete a Tenant Connection Request
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package tenant_connection_requests

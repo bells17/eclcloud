@@ -19,8 +19,7 @@ Example to list certificates
 		fmt.Printf("%+v\n", certificate)
 	}
 
-Example to create a certificate
-
+# Example to create a certificate
 
 	var tags map[string]interface{}
 	tagsJson := `{"key":"value"}`

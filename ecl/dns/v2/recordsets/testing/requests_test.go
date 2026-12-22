@@ -81,9 +81,9 @@ func prepareMuxForListResponse(t *testing.T) {
 		marker := r.Form.Get("marker")
 		switch marker {
 		case idRecordSet1:
-			fmt.Fprintf(w, ListResponseLimited)
+			fmt.Fprint(w, ListResponseLimited)
 		case "":
-			fmt.Fprintf(w, ListResponse)
+			fmt.Fprint(w, ListResponse)
 		}
 	})
 }
@@ -98,7 +98,7 @@ func TestGetDNSRecordSet(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, GetResponse)
+		fmt.Fprint(w, GetResponse)
 	})
 
 	actual, err := recordsets.Get(fakeclient.ServiceClient(), idZone, idRecordSet1).Extract()
@@ -132,7 +132,7 @@ func TestCreateDNSRecordSet(t *testing.T) {
 
 		w.WriteHeader(http.StatusCreated)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, CreateResponse)
+		fmt.Fprint(w, CreateResponse)
 	})
 
 	createOpts := recordsets.CreateOpts{
@@ -166,7 +166,7 @@ func TestUpdateDNSRecordSet(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, UpdateResponse)
+		fmt.Fprint(w, UpdateResponse)
 	})
 
 	name := nameRecordSet1Update

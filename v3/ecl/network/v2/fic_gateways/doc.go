@@ -30,6 +30,5 @@ Example to Show FIC Gateway
 		panic(err)
 	}
 	fmt.Print(ficGateway)
-
 */
 package fic_gateways

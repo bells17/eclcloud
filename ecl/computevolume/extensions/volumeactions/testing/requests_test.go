@@ -27,7 +27,7 @@ func TestVolumeUploadImage(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
 
-		fmt.Fprintf(w, uploadImageResponse)
+		fmt.Fprint(w, uploadImageResponse)
 	})
 
 	options := &volumeactions.UploadImageOpts{

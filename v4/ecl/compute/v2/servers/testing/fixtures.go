@@ -727,7 +727,7 @@ func HandleGetMetadataSuccessfully(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
 
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, MetadataResult)
+		fmt.Fprint(w, MetadataResult)
 	})
 }
 
@@ -740,7 +740,7 @@ func HandleGetMetadatumSuccessfully(t *testing.T) {
 		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
 
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, MetadatumResult)
+		fmt.Fprint(w, MetadatumResult)
 	})
 }
 
@@ -756,7 +756,7 @@ func HandleCreateMetadatumSuccessfully(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, CreateMetadatumResponse)
+		fmt.Fprint(w, CreateMetadatumResponse)
 	})
 }
 
@@ -785,7 +785,7 @@ func HandleUpdateMetadataSuccessfully(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, UpdateMetadataResponse)
+		fmt.Fprint(w, UpdateMetadataResponse)
 	})
 }
 
@@ -801,7 +801,7 @@ func HandleResetMetadataSuccessfully(t *testing.T) {
 
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, ResetMetadataResponse)
+		fmt.Fprint(w, ResetMetadataResponse)
 	})
 }
 

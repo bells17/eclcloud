@@ -163,6 +163,5 @@ Example to Snapshot a Server
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package servers

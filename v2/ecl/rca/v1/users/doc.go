@@ -59,6 +59,5 @@ Example to Delete a user
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package users

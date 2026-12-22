@@ -41,7 +41,7 @@ func TestCreateHostBasedSecurity(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	createOpts := security.CreateOpts{
@@ -72,7 +72,7 @@ func TestUpdateHostBasedSecurityTypeM1(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, updateResponseM1)
+		fmt.Fprint(w, updateResponseM1)
 	})
 
 	updateOpts := security.UpdateOpts{
@@ -101,7 +101,7 @@ func TestUpdateHostBasedSecurityTypeM2(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, updateResponseM2)
+		fmt.Fprint(w, updateResponseM2)
 	})
 
 	updateOpts := security.UpdateOpts{
@@ -130,7 +130,7 @@ func TestDeleteDevice(t *testing.T) {
 
 		w.WriteHeader(http.StatusOK)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, deleteResponse)
+		fmt.Fprint(w, deleteResponse)
 	})
 
 	deleteOpts := security.DeleteOpts{

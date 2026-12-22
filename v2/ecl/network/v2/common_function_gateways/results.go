@@ -72,7 +72,9 @@ type CommonFunctionGatewayPage struct {
 }
 
 // NextPageURL is invoked when a paginated collection of common function gateway
-//  has reached the end of a page and the pager seeks to traverse over a new one.
+//
+//	has reached the end of a page and the pager seeks to traverse over a new one.
+//
 // In order to do this, it needs to construct the next page's URL.
 func (r CommonFunctionGatewayPage) NextPageURL() (string, error) {
 	var s struct {

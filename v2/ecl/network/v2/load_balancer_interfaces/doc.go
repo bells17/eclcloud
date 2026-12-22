@@ -22,7 +22,6 @@ Example to List Load Balancer Interfaces
 		fmt.Printf("%+v\n", loadBalancerInterface)
 	}
 
-
 Example to Show Load Balancer Interface
 
 	loadBalancerInterfaceID := "f44e063c-5fea-45b8-9124-956995eafe2a"
@@ -33,7 +32,6 @@ Example to Show Load Balancer Interface
 	}
 
 	fmt.Printf("%+v\n", loadBalancerInterface)
-
 
 Example to Update Load Balancer Interface
 

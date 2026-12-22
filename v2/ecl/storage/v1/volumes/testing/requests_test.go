@@ -25,7 +25,7 @@ func TestListVolume(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 
-			fmt.Fprintf(w, ListResponse)
+			fmt.Fprint(w, ListResponse)
 		})
 
 	client := fakeclient.ServiceClient()
@@ -62,7 +62,7 @@ func TestGetVolume(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, GetResponse)
+		fmt.Fprint(w, GetResponse)
 	})
 
 	volActual, err := volumes.Get(
@@ -86,7 +86,7 @@ func TestCreateBlockStorageTypeVolume(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusAccepted) // 202
 
-			fmt.Fprintf(w, CreateResponseBlock)
+			fmt.Fprint(w, CreateResponseBlock)
 		})
 
 	createOpts := volumes.CreateOpts{
@@ -121,7 +121,7 @@ func TestCreateFileStorageTypeVolume(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusAccepted) // 202
 
-			fmt.Fprintf(w, CreateResponseFile)
+			fmt.Fprint(w, CreateResponseFile)
 		})
 
 	createOpts := volumes.CreateOpts{
@@ -158,7 +158,7 @@ func TestUpdateBlockStorageTypeVolume(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusAccepted)
 
-			fmt.Fprintf(w, UpdateResponse)
+			fmt.Fprint(w, UpdateResponse)
 		})
 
 	name := nameVolume1Update

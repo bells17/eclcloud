@@ -62,6 +62,5 @@ Example to Delete a workspace
 	if res.Err != nil {
 		panic(res.Err)
 	}
-
 */
 package workspaces

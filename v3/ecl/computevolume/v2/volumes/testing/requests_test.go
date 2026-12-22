@@ -21,7 +21,7 @@ func TestListVolumeAll(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, listResponse)
+		fmt.Fprint(w, listResponse)
 	})
 
 	allPages, err := volumes.List(fakeclient.ServiceClient(), &volumes.ListOpts{}).AllPages()
@@ -44,7 +44,7 @@ func TestGetVolume(t *testing.T) {
 
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, getResponse)
+		fmt.Fprint(w, getResponse)
 	})
 
 	v, err := volumes.Get(fakeclient.ServiceClient(), idVolume1).Extract()
@@ -67,7 +67,7 @@ func TestCreateVolume(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
 
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	options := &volumes.CreateOpts{
@@ -95,7 +95,7 @@ func TestUpdatVolume(t *testing.T) {
 		th.TestMethod(t, r, "PUT")
 		th.TestHeader(t, r, "X-Auth-Token", fakeclient.TokenID)
 		w.WriteHeader(http.StatusOK)
-		fmt.Fprintf(w, updateResponse)
+		fmt.Fprint(w, updateResponse)
 	})
 
 	name := nameVolume1Update

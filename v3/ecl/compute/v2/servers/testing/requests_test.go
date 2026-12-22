@@ -1,6 +1,8 @@
 package testing
 
 import (
+	"fmt"
+	"net/http"
 	"testing"
 
 	"github.com/nttcom/eclcloud/v3/ecl/compute/v2/servers"
@@ -194,4 +196,65 @@ func TestCreateImage(t *testing.T) {
 
 	result := servers.CreateImage(client.ServiceClient(), expectedServer2.ID, snapshotOpts)
 	th.AssertNoErr(t, result.Err)
+}
+
+func TestCreateServerOptsSecurityGroupsDiskConfigTags(t *testing.T) {
+	opts := servers.CreateOpts{
+		Name:           "createdserver",
+		FlavorRef:      "performance1-1",
+		ImageRef:       "asdfasdfasdf",
+		SecurityGroups: []string{"default", "web"},
+		DiskConfig:     "AUTO",
+		Tags:           []string{"foo", "bar"},
+	}
+
+	actual, err := opts.ToServerCreateMap()
+	th.AssertNoErr(t, err)
+	th.CheckJSONEquals(t, `
+{
+	"server": {
+		"name": "createdserver",
+		"flavorRef": "performance1-1",
+		"imageRef": "asdfasdfasdf",
+		"security_groups": [{"name": "default"}, {"name": "web"}],
+		"OS-DCF:diskConfig": "AUTO",
+		"tags": ["foo", "bar"]
+	}
+}`, actual)
+}
+
+func TestCreateServerWithSecurityGroupsDiskConfigTags(t *testing.T) {
+	th.SetupHTTP()
+	defer th.TeardownHTTP()
+
+	th.Mux.HandleFunc("/servers", func(w http.ResponseWriter, r *http.Request) {
+		th.TestMethod(t, r, "POST")
+		th.TestHeader(t, r, "X-Auth-Token", client.TokenID)
+		th.TestJSONRequest(t, r, `
+{
+	"server": {
+		"name": "createdserver",
+		"flavorRef": "performance1-1",
+		"imageRef": "asdfasdfasdf",
+		"security_groups": [{"name": "default"}],
+		"OS-DCF:diskConfig": "MANUAL",
+		"tags": ["foo"]
+	}
+}`)
+
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusAccepted)
+		fmt.Fprint(w, CreateResponse)
+	})
+
+	actual, err := servers.Create(client.ServiceClient(), servers.CreateOpts{
+		Name:           "createdserver",
+		FlavorRef:      "performance1-1",
+		ImageRef:       "asdfasdfasdf",
+		SecurityGroups: []string{"default"},
+		DiskConfig:     "MANUAL",
+		Tags:           []string{"foo"},
+	}).Extract()
+	th.AssertNoErr(t, err)
+	th.AssertEquals(t, expectedServer2.ID, actual.ID)
 }

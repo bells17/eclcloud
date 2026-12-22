@@ -1,3 +1,3 @@
 module github.com/nttcom/eclcloud
 
-go 1.17
+go 1.26

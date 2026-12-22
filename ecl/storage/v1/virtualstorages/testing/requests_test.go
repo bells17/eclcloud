@@ -25,7 +25,7 @@ func TestListVirtualStorage(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusOK)
 
-			fmt.Fprintf(w, ListResponse)
+			fmt.Fprint(w, ListResponse)
 		})
 
 	client := fakeclient.ServiceClient()
@@ -62,7 +62,7 @@ func TestGetVirtualStorage(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
 
-		fmt.Fprintf(w, GetResponse)
+		fmt.Fprint(w, GetResponse)
 	})
 
 	vsActual, err := virtualstorages.Get(
@@ -86,7 +86,7 @@ func TestCreate(t *testing.T) {
 			w.Header().Add("Content-Type", "application/json")
 			w.WriteHeader(http.StatusAccepted) // 202
 
-			fmt.Fprintf(w, CreateResponse)
+			fmt.Fprint(w, CreateResponse)
 		})
 
 	createOpts := virtualstorages.CreateOpts{
@@ -122,7 +122,7 @@ func TestUpdateVirtualStorage(t *testing.T) {
 		w.Header().Add("Content-Type", "application/json")
 		w.WriteHeader(http.StatusAccepted)
 
-		fmt.Fprintf(w, UpdateResponse)
+		fmt.Fprint(w, UpdateResponse)
 	})
 
 	name := nameVirtualStorage1Update

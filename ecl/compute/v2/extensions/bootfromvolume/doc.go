@@ -3,7 +3,7 @@ Package bootfromvolume extends a server create request with the ability to
 specify block device options. This can be used to boot a server from a block
 storage volume as well as specify multiple ephemeral disks upon creation.
 
-Example of Creating a Server From an Image
+# Example of Creating a Server From an Image
 
 This example will boot a server from an image and use a standard ephemeral
 disk as the server's root disk. This is virtually no different than creating
@@ -35,7 +35,7 @@ a server without using block device mappings.
 		panic(err)
 	}
 
-Example of Creating a Server From a New Volume
+# Example of Creating a Server From a New Volume
 
 This example will create a block storage volume based on the given Image. The
 server will use this volume as its root disk.
@@ -65,7 +65,7 @@ server will use this volume as its root disk.
 		panic(err)
 	}
 
-Example of Creating a Server From an Existing Volume
+# Example of Creating a Server From an Existing Volume
 
 This example will create a server with an existing volume as its root disk.
 
@@ -93,7 +93,7 @@ This example will create a server with an existing volume as its root disk.
 		panic(err)
 	}
 
-Example of Creating a Server with Multiple Ephemeral Disks
+# Example of Creating a Server with Multiple Ephemeral Disks
 
 This example will create a server with multiple ephemeral disks. The first
 block device will be based off of an existing Image. Each additional

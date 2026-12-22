@@ -76,6 +76,12 @@ type BlockDevice struct {
 	// DiskBus is the bus type of the block devices.
 	// Examples of this are ide, usb, virtio, scsi, etc.
 	DiskBus string `json:"disk_bus,omitempty"`
+
+	// DeviceName is the name of the device, such as /dev/vda.
+	DeviceName string `json:"device_name,omitempty"`
+
+	// NoDevice, when true, suppresses a device defined by the image or flavor.
+	NoDevice bool `json:"no_device,omitempty"`
 }
 
 // CreateOptsExt is a structure that extends the server `CreateOpts` structure

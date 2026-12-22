@@ -26,6 +26,5 @@ Example to Delete a workspace-role
 	if result.Err != nil {
 		panic(result.Err)
 	}
-
 */
 package workspace_roles

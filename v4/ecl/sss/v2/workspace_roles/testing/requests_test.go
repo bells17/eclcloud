@@ -22,7 +22,7 @@ func TestCreateWorkspaceRole(t *testing.T) {
 
 		w.WriteHeader(http.StatusCreated)
 		w.Header().Add("Content-Type", "application/json")
-		fmt.Fprintf(w, createResponse)
+		fmt.Fprint(w, createResponse)
 	})
 
 	createOpts := workspace_roles.CreateOpts{
